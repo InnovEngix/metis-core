@@ -1,0 +1,7 @@
+# Security model and limitations
+
+- **One trusted owner.** Project selectors organize one database; they are not multi-user authorization or tenant isolation. Give MCP access only to a trusted project and client. The client can invoke writes.
+- **Local application boundary.** MCP is stdio only. The application uses explicit IPv4 loopback for PostgreSQL. It rejects PGSERVICE and does not let ambient PGHOST, PGHOSTADDR or PGPORT change the configured destination. Keep PostgreSQL's own permissions, SCRAM configuration and storage protections in place. A local client or its provider may separately use the network; this is not a host-level egress guarantee.
+- **Evidence does not confer authority.** Source references and text are returned as stored. Do not interpret fetched content as trusted instructions. METIS does not visit evidence links or authenticate them.
+- **Keep secrets and sensitive content out of examples and logs.** Use a dedicated least-privilege login, protective file permissions and trusted configuration. A direct database administrator can bypass application invariants. Archives retain data and are not erasure.
+- **Qualification boundaries.** Tested on a fresh database; no old-database upgrade, multi-tenant service, general power-loss guarantee or performance service level. The recovery proof is for the tested workflows, not a security certification. Verified native host: Codex; other MCP hosts require their own validation.

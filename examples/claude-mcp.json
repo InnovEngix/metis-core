@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "metis-core": {
+      "type": "stdio",
+      "command": "/absolute/path/to/metis/.venv/bin/metis-core",
+      "args": ["mcp"],
+      "env": {
+        "METIS_DB_PORT": "${METIS_DB_PORT}",
+        "METIS_DB_NAME": "${METIS_DB_NAME}",
+        "METIS_DB_USER": "${METIS_DB_USER}",
+        "METIS_DB_PASSWORD": "${METIS_DB_PASSWORD}"
+      }
+    }
+  }
+}

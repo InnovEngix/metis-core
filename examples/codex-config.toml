@@ -1,0 +1,4 @@
+[mcp_servers.metis_core]
+command = "/absolute/path/to/metis/.venv/bin/metis-core"
+args = ["mcp"]
+env_vars = ["METIS_DB_PORT", "METIS_DB_NAME", "METIS_DB_USER", "METIS_DB_PASSWORD"]
